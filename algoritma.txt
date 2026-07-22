@@ -1,0 +1,50 @@
+MULAI
+  SET ulang = true
+
+  SELAMA ulang = true LAKUKAN
+    INPUT angka1 dari pengguna
+    
+    JIKA angka1 BUKAN angka valid MAKA
+      TAMPILKAN "Error! Masukkan angka yang valid."
+      LANJUT ke iterasi berikutnya (skip sisa proses)
+    AKHIR JIKA
+    
+    KONVERSI angka1 ke tipe angka
+
+    INPUT operator dari pengguna
+
+    JIKA operator BUKAN salah satu dari (+, -, *, /) MAKA
+      TAMPILKAN "Error! Operator tidak valid."
+      LANJUT ke iterasi berikutnya
+    AKHIR JIKA
+
+    INPUT angka2 dari pengguna
+
+    JIKA angka2 BUKAN angka valid MAKA
+      TAMPILKAN "Error! Masukkan angka yang valid."
+      LANJUT ke iterasi berikutnya
+    AKHIR JIKA
+
+    KONVERSI angka2 ke tipe angka
+
+    PILIH berdasarkan operator:
+      KASUS "+": hasil = angka1 + angka2
+      KASUS "-": hasil = angka1 - angka2
+      KASUS "*": hasil = angka1 * angka2
+      KASUS "/":
+        JIKA angka2 = 0 MAKA
+          TAMPILKAN "Error! Tidak bisa membagi dengan nol."
+          LANJUT ke iterasi berikutnya
+        AKHIR JIKA
+        hasil = angka1 / angka2
+    AKHIR PILIH
+
+    TAMPILKAN "Hasil = " + hasil
+
+    TANYA "Apakah ingin menghitung lagi?"
+    SET ulang = jawaban pengguna (true/false)
+
+  AKHIR SELAMA
+
+  TAMPILKAN "Terima kasih telah menggunakan kalkulator."
+SELESAI
